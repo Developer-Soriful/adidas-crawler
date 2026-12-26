@@ -2,6 +2,11 @@
 
 A Go-based command-line crawler that collects product, pricing, availability, size, and review information from Adidas Japan and exports the collected data into an Excel workbook.
 
+The application supports two execution modes:
+
+- **Live mode:** Fetches data from Adidas Japan endpoints.
+- **Fixture mode:** Runs the complete crawling and export pipeline using locally captured response fixtures, without making HTTP requests.
+
 ## Features
 
 - Discovers products from Adidas Japan listing pages.
@@ -10,6 +15,7 @@ A Go-based command-line crawler that collects product, pricing, availability, si
 - Collects review statistics and individual customer reviews.
 - Exports collected information into a structured Excel workbook.
 - Handles partial failures so unavailable stock or review data does not automatically discard an otherwise valid product.
+- Supports fixture-based execution for deterministic local testing.
 - Uses context-aware HTTP requests and configurable request limits.
 
 ## Architecture
@@ -52,6 +58,9 @@ internal/
 
   platform/
     httpclient/
+
+testdata/
+output/
 ```
 
 ### Main workflow
@@ -68,7 +77,7 @@ The bootstrap infrastructure package acts as the composition root and wires the 
 ## Requirements
 
 - Go version compatible with `go.mod`.
-- Internet access to reach the target website and its endpoints.
+- Internet access for live mode.
 - Windows, Linux, or macOS.
 
 No database is required.
@@ -78,7 +87,7 @@ No database is required.
 Clone the repository:
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/Developer-Soriful/adidas-crawler.git
 cd adidas-crawler
 ```
 
@@ -88,7 +97,7 @@ Download dependencies:
 go mod download
 ```
 
-Run the tests:
+Run tests:
 
 ```bash
 go test ./...
@@ -102,7 +111,9 @@ go vet ./...
 
 ## Running the Crawler
 
-Run with default settings:
+### Live mode
+
+Live mode is the default and fetches data from Adidas Japan:
 
 ```bash
 go run ./cmd/crawler
@@ -111,16 +122,36 @@ go run ./cmd/crawler
 Run with explicit options:
 
 ```bash
-go run ./cmd/crawler -limit 250 -max-review-pages 1 -output output/adidas_products.xlsx
+go run ./cmd/crawler -mode live -limit 250 -max-review-pages 1 -output output/adidas_products.xlsx
 ```
+
+### Fixture mode
+
+Fixture mode uses locally captured Adidas Japan response files from `testdata/`. It does not send HTTP requests.
+
+```bash
+go run ./cmd/crawler -mode fixture -limit 250 -output output/adidas_fixture.xlsx
+```
+
+Specify a different fixture directory:
+
+```bash
+go run ./cmd/crawler -mode fixture -fixture-dir testdata -output output/adidas_fixture.xlsx
+```
+
+The included fixture dataset currently contains one complete product example (HB9386), with its product details, stock variants, review statistics, and one captured page of individual reviews.
+
+Fixture mode is intended to validate parsing, application orchestration, and Excel export. It does not represent a successful live crawl of 200–300 products.
 
 ### Command-line options
 
-| Flag | Default | Description |
-|---|---:|---|
-| `-limit` | `250` | Maximum number of products to discover |
-| `-max-review-pages` | `1` | Maximum review pages to fetch per product |
-| `-output` | `output/adidas_products.xlsx` | Output Excel workbook path |
+| Flag                | Default                       | Description                               |
+| ------------------- | ----------------------------- | ----------------------------------------- |
+| `-mode`             | `live`                        | Execution mode: `live` or `fixture`       |
+| `-limit`            | `250`                         | Maximum number of products to discover    |
+| `-max-review-pages` | `1`                           | Maximum review pages to fetch per product |
+| `-output`           | `output/adidas_products.xlsx` | Output Excel workbook path                |
+| `-fixture-dir`      | `testdata`                    | Directory containing local fixture files  |
 
 To see available options:
 
@@ -134,13 +165,13 @@ The requested product limit is a maximum, not a guarantee. The final number of e
 
 The crawler generates an `.xlsx` workbook containing five sheets:
 
-| Sheet | Contents |
-|---|---|
-| Products | Product details, category, image, price, description, features, and keywords |
-| Sizes | Size variants, stock availability, and measurements when available |
-| Reviews | Individual reviews, reviewer information, ratings, and review dimensions |
-| Review Summary | Overall rating, review count, recommendation rate, and rating dimensions |
-| Coordinated Products | Related/coordinated product information when available |
+| Sheet                | Contents                                                                     |
+| -------------------- | ---------------------------------------------------------------------------- |
+| Products             | Product details, category, image, price, description, features, and keywords |
+| Sizes                | Size variants, stock availability, and measurements when available           |
+| Reviews              | Individual reviews, reviewer information, ratings, and review dimensions     |
+| Review Summary       | Overall rating, review count, recommendation rate, and rating dimensions     |
+| Coordinated Products | Related/coordinated product information when available                       |
 
 Unavailable information is left empty rather than fabricated.
 
@@ -154,13 +185,16 @@ Unavailable information is left empty rather than fabricated.
 
 ## Known Limitations
 
-- Adidas may restrict automated requests through its security infrastructure. Live crawling depends on the availability and accessibility of the target endpoints.
-- Size-guide measurements and sense-of-size information may be unavailable when the corresponding endpoint cannot be accessed.
+- Adidas may restrict automated requests through its security infrastructure. Live crawling currently depends on the accessibility of the target endpoints.
+- During development, live requests to Adidas Japan returned HTTP 403 responses from its security infrastructure.
+- The included fixture dataset contains one product (HB9386), not the requested 200–300 live products.
+- The captured individual-review fixture contains 20 reviews. Its aggregate statistics report 676 reviews; these figures represent different data scopes.
+- Size-guide measurements and sense-of-size information are not populated in the current fixture because the corresponding data was unavailable.
 - Coordinated product information is exported only when available from the collected data.
 - The default review-page limit is one page per product. Increase `-max-review-pages` when additional review coverage is required, subject to endpoint availability and request limits.
 - The actual exported product count may be lower than the requested limit.
 
-The project includes parser and application tests using local fixtures. Passing local tests does not imply that live Adidas endpoints are currently accessible.
+The project includes parser, application, and fixture-container integration tests using local fixtures. Passing local tests validates the local processing pipeline; it does not imply that live Adidas endpoints are currently accessible.
 
 ## Testing
 
@@ -174,6 +208,12 @@ Run static analysis:
 
 ```bash
 go vet ./...
+```
+
+Run the fixture-container integration test:
+
+```bash
+go test ./internal/bootstrap/infrastructure -v
 ```
 
 ## Technology

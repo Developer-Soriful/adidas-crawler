@@ -8,6 +8,7 @@ import (
 	"io"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -37,6 +38,12 @@ func run(
 	flags := flag.NewFlagSet("adidas-crawler", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 
+	mode := flags.String(
+		"mode",
+		"live",
+		"Execution mode: live or fixture",
+	)
+
 	limit := flags.Int(
 		"limit",
 		250,
@@ -55,16 +62,26 @@ func run(
 		"Maximum number of review pages to fetch per product",
 	)
 
+	fixtureDir := flags.String(
+		"fixture-dir",
+		"testdata",
+		"Directory containing fixture files (fixture mode only)",
+	)
+
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return nil
 		}
-
 		return err
 	}
 
 	if flags.NArg() > 0 {
 		return fmt.Errorf("unexpected positional arguments: %v", flags.Args())
+	}
+
+	selectedMode := strings.ToLower(strings.TrimSpace(*mode))
+	if selectedMode != "live" && selectedMode != "fixture" {
+		return fmt.Errorf("invalid mode %q: expected live or fixture", *mode)
 	}
 
 	if *limit <= 0 {
@@ -75,18 +92,38 @@ func run(
 		return fmt.Errorf("max-review-pages must be greater than zero")
 	}
 
-	if *outputPath == "" {
+	if strings.TrimSpace(*outputPath) == "" {
 		return fmt.Errorf("output path is required")
 	}
 
-	container, err := bootstrapinfra.NewContainer(*maxReviewPages)
-	if err != nil {
-		return fmt.Errorf("initialize crawler: %w", err)
+	var (
+		container *bootstrapinfra.Container
+		err       error
+	)
+
+	switch selectedMode {
+	case "live":
+		container, err = bootstrapinfra.NewContainer(*maxReviewPages)
+	case "fixture":
+		container, err = bootstrapinfra.NewFixtureContainer(
+			*maxReviewPages,
+			*fixtureDir,
+		)
 	}
 
-	fmt.Fprintf(stdout, "Starting Adidas Japan crawler...\n")
+	if err != nil {
+		return fmt.Errorf("initialize %s crawler: %w", selectedMode, err)
+	}
+
+	fmt.Fprintln(stdout, "Starting Adidas Japan crawler...")
+	fmt.Fprintf(stdout, "Mode: %s\n", selectedMode)
 	fmt.Fprintf(stdout, "Product limit: %d\n", *limit)
 	fmt.Fprintf(stdout, "Review page limit per product: %d\n", *maxReviewPages)
+
+	if selectedMode == "fixture" {
+		fmt.Fprintf(stdout, "Fixture directory: %s\n", *fixtureDir)
+	}
+
 	fmt.Fprintf(stdout, "Output: %s\n\n", *outputPath)
 
 	startedAt := time.Now()
@@ -100,10 +137,15 @@ func run(
 	duration := time.Since(startedAt)
 
 	if err != nil {
-		return fmt.Errorf("crawl execution failed after %s: %w", duration.Round(time.Second), err)
+		return fmt.Errorf(
+			"%s execution failed after %s: %w",
+			selectedMode,
+			duration.Round(time.Second),
+			err,
+		)
 	}
 
-	fmt.Fprintf(stdout, "\nCrawl completed in %s\n", duration.Round(time.Second))
+	fmt.Fprintf(stdout, "\nExecution completed in %s\n", duration.Round(time.Second))
 	fmt.Fprintf(stdout, "Products discovered: %d\n", report.DiscoveredCount)
 	fmt.Fprintf(stdout, "Products exported:   %d\n", report.ExportedCount)
 	fmt.Fprintf(stdout, "Product failures:    %d\n", len(report.Failures))
