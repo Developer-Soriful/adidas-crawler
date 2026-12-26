@@ -1,0 +1,31 @@
+﻿# Generated output
+/output/*
+!/output/.gitkeep
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Executables and build artifacts
+/bin/
+/build/
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Test and coverage artifacts
+coverage.out
+coverage.html
+
+# Logs
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

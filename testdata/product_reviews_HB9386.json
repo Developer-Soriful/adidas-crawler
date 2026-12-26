@@ -1,0 +1,1455 @@
+﻿{
+  "_links": {
+    "self": {
+      "href": "/gw/prd/reviews/HB9386",
+      "methods": ["get"]
+    },
+    "first": {
+      "href": "/gw/prd/reviews/HB9386?limit=10",
+      "methods": ["get"]
+    },
+    "last": {
+      "href": "/gw/prd/reviews/HB9386?limit=10&page=68",
+      "methods": ["get"]
+    },
+    "previous": {
+      "href": "/gw/prd/reviews/HB9386?limit=10&page=0",
+      "methods": ["get"]
+    },
+    "next": {
+      "href": "/gw/prd/reviews/HB9386?limit=10&page=2",
+      "methods": ["get"]
+    },
+    "form": {
+      "href": "/gw/prd/reviews/HB9386/form",
+      "methods": ["get"]
+    }
+  },
+  "_embedded": {
+    "reviews": [
+      {
+        "review_id": "168789056",
+        "rating": 5,
+        "text": "フィット感抜群でジムはもとより、屋外ランや散歩中に使用しています。同色のトップスも着用していますが、かなり汗をかいてもあまり汗染が目立たず快適です。",
+        "title": "デザイン・カラーともに良い",
+        "username": "swet",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2024-02-13T03:27:54.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "とても広い",
+            "average_rating": 5,
+            "label": "幅",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "ちょうどいい",
+            "average_rating": 5,
+            "label": "品質",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "ややタイト",
+            "average_rating": 2,
+            "label": "フィット感",
+            "value": 2,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "ぴったり",
+            "average_rating": 3,
+            "label": "長さ",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789056/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "168789083",
+        "rating": 3,
+        "text": "朝のウォーキングに最適なウェアです。寒くなく熱くなく着心地バツグンでチョーきにいっています。サイズ感もぴったり",
+        "title": "",
+        "username": "chyare",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2023-12-10T07:17:32.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "ちょうど良い",
+            "average_rating": 3,
+            "label": "幅",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "期待通り",
+            "average_rating": 3,
+            "label": "品質",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "ちょうどいい",
+            "average_rating": 3,
+            "label": "フィット感",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "ぴったり",
+            "average_rating": 3,
+            "label": "長さ",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789083/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "168789051",
+        "rating": 4,
+        "text": "写真通りすごい明るい水色\n\nややタイトなのでスポーツするとかじゃなければ大きめの方が良いかと\n\n171cm68kgでXL購入\n\n若干丈は長いが裾が狭めなので引きずったりはせずに足首に溜まる感じになりやすいと思う",
+        "title": "",
+        "username": "ttm6",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2023-11-22T03:07:41.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "とても広い",
+            "average_rating": 5,
+            "label": "幅",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "かなり素晴らしい",
+            "average_rating": 4,
+            "label": "品質",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "ややタイト",
+            "average_rating": 2,
+            "label": "フィット感",
+            "value": 2,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "ぴったり",
+            "average_rating": 3,
+            "label": "長さ",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789051/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "168789080",
+        "rating": 4,
+        "text": "身長157cm普通体型で、S購入。通常のサイズ感でした。\n\n裏起毛ではあるけど、生地が薄目なので冬には寒そう。\n\nわりと細めシルエットなので、ダボっと着たければワンサイズアップをおすすめします。",
+        "title": "",
+        "username": "anmn",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2023-11-19T01:28:45.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "少し広い",
+            "average_rating": 4,
+            "label": "幅",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "ちょうどいい",
+            "average_rating": 5,
+            "label": "品質",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "ちょうどいい",
+            "average_rating": 3,
+            "label": "フィット感",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "ぴったり",
+            "average_rating": 3,
+            "label": "長さ",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789080/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "168789067",
+        "rating": 5,
+        "text": "サイズぴったりで履き心地楽質感はサラサラ感じ水色3本白ライン、チャック式ポケット左右有り後ろにもポイントがあり便利です満足しています、ありがとうございました。",
+        "title": "デザイン、シルエット素敵です。",
+        "username": "Rsss",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2023-11-13T12:46:48.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "とても広い",
+            "average_rating": 5,
+            "label": "幅",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "ちょうどいい",
+            "average_rating": 5,
+            "label": "品質",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "ちょうどいい",
+            "average_rating": 3,
+            "label": "フィット感",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "ぴったり",
+            "average_rating": 3,
+            "label": "長さ",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789067/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "168789091",
+        "rating": 4,
+        "text": "adidasファイヤーバードのジャージがアウトレットで3500円で買えたのは、夢のように最高ですね。",
+        "title": "adidas安い",
+        "username": "hikaru1980",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2023-11-04T08:41:43.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "少し広い",
+            "average_rating": 4,
+            "label": "幅",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "かなり素晴らしい",
+            "average_rating": 4,
+            "label": "品質",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "ちょうどいい",
+            "average_rating": 3,
+            "label": "フィット感",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "ぴったり",
+            "average_rating": 3,
+            "label": "長さ",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 1,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789091/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "168789057",
+        "rating": 4,
+        "text": "身長158cmですが、Sで長さも丁度良かったです！\n\n透け感はありますが、下にペチコート履けば問題ないしそれがまた良いかと！",
+        "title": "色が素敵",
+        "username": "mmmu",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2023-09-22T09:41:45.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "ちょうど良い",
+            "average_rating": 3,
+            "label": "幅",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "期待通り",
+            "average_rating": 3,
+            "label": "品質",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "ちょうどいい",
+            "average_rating": 3,
+            "label": "フィット感",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "ぴったり",
+            "average_rating": 3,
+            "label": "長さ",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 1,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789057/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "168789066",
+        "rating": 5,
+        "text": "若干ルーズなフィット感。\n\nしっかりした縫製と適度な厚みの生地で満足です。\n\nカラーがすごくきれいです。すこし照れてしまう程鮮やかな水色。気に入ってます。",
+        "title": "清潔感のある水色",
+        "username": "Ubersonic",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2023-09-18T05:46:26.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "少し広い",
+            "average_rating": 4,
+            "label": "幅",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "ちょうどいい",
+            "average_rating": 5,
+            "label": "品質",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "やや緩い",
+            "average_rating": 4,
+            "label": "フィット感",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "やや長めの作り",
+            "average_rating": 4,
+            "label": "長さ",
+            "value": 4,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 1,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789066/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "168789058",
+        "rating": 5,
+        "text": "このカラーやレトロ感に購入を即決しました。セットアップの上衣も再入荷待ちの手配済です。早く手元に届いて欲しいです。",
+        "title": "",
+        "username": "samurai666",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2023-09-15T12:43:47.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "ちょうど良い",
+            "average_rating": 3,
+            "label": "幅",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "期待通り",
+            "average_rating": 3,
+            "label": "品質",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "ちょうどいい",
+            "average_rating": 3,
+            "label": "フィット感",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "ぴったり",
+            "average_rating": 3,
+            "label": "長さ",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789058/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "168789042",
+        "rating": 5,
+        "text": "正直、実際のカラーに不安がありましたらが想像通りのカラーでした！\n\n違うカラーを購入しようか考えてます！",
+        "title": "思った通り^ ^",
+        "username": "maihime",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2023-06-15T09:28:07.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "狭い",
+            "mid_label": "",
+            "max_label": "広い",
+            "value_label": "とても広い",
+            "average_rating": 5,
+            "label": "幅",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "不満足",
+            "mid_label": "",
+            "max_label": "ちょうどいい",
+            "value_label": "ちょうどいい",
+            "average_rating": 5,
+            "label": "品質",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "タイト過ぎる",
+            "mid_label": "",
+            "max_label": "緩すぎる",
+            "value_label": "やや緩い",
+            "average_rating": 4,
+            "label": "フィット感",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "短めの作り",
+            "mid_label": "",
+            "max_label": "長めの作り",
+            "value_label": "ぴったり",
+            "average_rating": 3,
+            "label": "長さ",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/168789042/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "173171649",
+        "rating": 3,
+        "text": "Maybe could habe struck to the previous firebird quality",
+        "title": "Seems like a doengrade from previous firebird mode",
+        "username": "Tenny",
+        "recommendation": false,
+        "verified_buyer": false,
+        "creation_date": "2025-04-08T06:49:03.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Ok",
+            "average_rating": 3,
+            "label": "Comfort",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "What I expected",
+            "average_rating": 3,
+            "label": "Quality",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Slightly tight",
+            "average_rating": 2,
+            "label": "Fit",
+            "value": 2,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Runs slightly long",
+            "average_rating": 4,
+            "label": "Length",
+            "value": 4,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/173171649/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "171205500",
+        "rating": 5,
+        "text": "Very good great fit very good colour I will buy it again",
+        "title": "Good",
+        "username": "Yajas",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2025-01-08T16:59:54.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Perfect",
+            "average_rating": 5,
+            "label": "Comfort",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "Perfect",
+            "average_rating": 5,
+            "label": "Quality",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Perfect",
+            "average_rating": 3,
+            "label": "Fit",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Exactly right",
+            "average_rating": 3,
+            "label": "Length",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/171205500/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "166695950",
+        "rating": 5,
+        "text": "beautifully crafted very comfortable  nice color good for workout & jogging",
+        "title": "superb cloth material",
+        "username": "vicky",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2024-07-02T20:17:23.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Ok",
+            "average_rating": 3,
+            "label": "Comfort",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "Pretty great",
+            "average_rating": 4,
+            "label": "Quality",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Perfect",
+            "average_rating": 3,
+            "label": "Fit",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Exactly right",
+            "average_rating": 3,
+            "label": "Length",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/166695950/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "166690570",
+        "rating": 5,
+        "text": "amazing & nice product makes me wanna sing songs and write poems",
+        "title": "nice product",
+        "username": "Wholesome",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2024-07-02T16:27:44.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Comfortable",
+            "average_rating": 4,
+            "label": "Comfort",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "Pretty great",
+            "average_rating": 4,
+            "label": "Quality",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Slightly loose",
+            "average_rating": 4,
+            "label": "Fit",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Runs slightly long",
+            "average_rating": 4,
+            "label": "Length",
+            "value": 4,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/166690570/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "166661190",
+        "rating": 5,
+        "text": "Very sharp looking and unlike most tracky bottoms, theyre not overly loose/baggy.\n\nDarker colour suitable for colder months.\n\nRelaxed fit means size down for a more tailored look, stay true to your size if you want a bit of a loose fit.",
+        "title": "Firebird clothing looks great and is relaxed fit",
+        "username": "RSWD",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2024-07-01T13:03:19.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Perfect",
+            "average_rating": 5,
+            "label": "Comfort",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "Perfect",
+            "average_rating": 5,
+            "label": "Quality",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Perfect",
+            "average_rating": 3,
+            "label": "Fit",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Exactly right",
+            "average_rating": 3,
+            "label": "Length",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "color": "Black",
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/166661190/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "165898734",
+        "rating": 5,
+        "text": "Three. Strep brand \nVery Comfertable & veryAfordanle price i will Recomond my friends",
+        "title": "Superb Quality fabric",
+        "username": "Lower",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2024-05-31T07:39:03.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Comfortable",
+            "average_rating": 4,
+            "label": "Comfort",
+            "value": 4,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "Perfect",
+            "average_rating": 5,
+            "label": "Quality",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Slightly tight",
+            "average_rating": 2,
+            "label": "Fit",
+            "value": 2,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Runs slightly short",
+            "average_rating": 2,
+            "label": "Length",
+            "value": 2,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/165898734/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "164441290",
+        "rating": 5,
+        "text": "Superb performance……………….……….:::::……………………………………..",
+        "title": "Nice",
+        "username": "Nitz",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2024-03-26T02:00:09.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Perfect",
+            "average_rating": 5,
+            "label": "Comfort",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "Perfect",
+            "average_rating": 5,
+            "label": "Quality",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Perfect",
+            "average_rating": 3,
+            "label": "Fit",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Exactly right",
+            "average_rating": 3,
+            "label": "Length",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/164441290/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "164095506",
+        "rating": 5,
+        "text": "I’ve been wearing for years but not discoloured either torn",
+        "title": "The quality and comfort is top notch",
+        "username": "liengoujao",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2024-03-10T00:58:34.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Ok",
+            "average_rating": 3,
+            "label": "Comfort",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "Below average",
+            "average_rating": 2,
+            "label": "Quality",
+            "value": 2,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Perfect",
+            "average_rating": 3,
+            "label": "Fit",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Exactly right",
+            "average_rating": 3,
+            "label": "Length",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/164095506/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "163803531",
+        "rating": 4,
+        "text": "I personally don’t like the feel of fabric Second sizing issue huge difference between M and L",
+        "title": "Normal firebird is better than primblue firebird",
+        "username": "Keta",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2024-02-26T11:09:02.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Slightly uncomfortable",
+            "average_rating": 2,
+            "label": "Comfort",
+            "value": 2,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "Below average",
+            "average_rating": 2,
+            "label": "Quality",
+            "value": 2,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Slightly tight",
+            "average_rating": 2,
+            "label": "Fit",
+            "value": 2,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Exactly right",
+            "average_rating": 3,
+            "label": "Length",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/163803531/votes",
+            "methods": ["post"]
+          }
+        }
+      },
+      {
+        "review_id": "163403058",
+        "rating": 5,
+        "text": "The quality and the sizing is perfect and also the look",
+        "title": "Perfect fit",
+        "username": "Omid",
+        "recommendation": true,
+        "verified_buyer": false,
+        "creation_date": "2024-02-07T16:33:42.000+00:00",
+        "badges": [],
+        "ratings": [
+          {
+            "id": "Comfort",
+            "value_range": 5,
+            "min_label": "Uncomfortable",
+            "mid_label": "",
+            "max_label": "Comfortable",
+            "value_label": "Perfect",
+            "average_rating": 5,
+            "label": "Comfort",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Quality",
+            "value_range": 5,
+            "min_label": "Poor",
+            "mid_label": "",
+            "max_label": "Perfect",
+            "value_label": "Perfect",
+            "average_rating": 5,
+            "label": "Quality",
+            "value": 5,
+            "discrete": false
+          },
+          {
+            "id": "Fit",
+            "value_range": 5,
+            "min_label": "Too tight",
+            "mid_label": "",
+            "max_label": "Too loose",
+            "value_label": "Perfect",
+            "average_rating": 3,
+            "label": "Fit",
+            "value": 3,
+            "discrete": false
+          },
+          {
+            "id": "Length",
+            "value_range": 5,
+            "min_label": "Runs short",
+            "mid_label": "",
+            "max_label": "Runs long",
+            "value_label": "Exactly right",
+            "average_rating": 3,
+            "label": "Length",
+            "value": 3,
+            "discrete": false
+          }
+        ],
+        "user_responses": [],
+        "company_responses": [],
+        "color": "Black",
+        "positive_feedback_count": 0,
+        "negative_feedback_count": 0,
+        "_links": {
+          "submit_feedback": {
+            "href": "/gw/prd/reviews/163403058/votes",
+            "methods": ["post"]
+          }
+        }
+      }
+    ],
+    "totalPages": 68
+  }
+}

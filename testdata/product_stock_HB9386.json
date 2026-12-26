@@ -1,0 +1,83 @@
+{
+  "_links": {
+    "self": {
+      "href": "/gw/stc/inline/products/HB9386/stock",
+      "methods": ["GET"]
+    },
+    "variations_availability": {
+      "href": "/gw/stc/inline/skus/{sku}/variations/availability",
+      "methods": ["GET"],
+      "templated": true
+    }
+  },
+  "product_id": "HB9386",
+  "status": "OUT_OF_STOCK",
+  "stock": [
+    {
+      "sku": "HB9386_760",
+      "variation": "XS",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_770",
+      "variation": "S",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_780",
+      "variation": "M",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_790",
+      "variation": "L",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_800",
+      "variation": "O (XL)",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_810",
+      "variation": "XO (2XL)",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_820",
+      "variation": "2XO (3XL)",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_830",
+      "variation": "3XO (4XL)",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_840",
+      "variation": "4XO (5XL)",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_850",
+      "variation": "5XO (6XL)",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    },
+    {
+      "sku": "HB9386_860",
+      "variation": "6XO (7XL)",
+      "status": "OUT_OF_STOCK",
+      "quantity": 0
+    }
+  ]
+}

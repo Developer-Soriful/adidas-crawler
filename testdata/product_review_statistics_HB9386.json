@@ -1,0 +1,66 @@
+{
+  "_links": {
+    "self": {
+      "href": "/gw/prd/reviews/HB9386/statistics/14245",
+      "methods": ["get"]
+    },
+    "reviews": {
+      "href": "/gw/prd/reviews/HB9386",
+      "methods": ["get"]
+    },
+    "form": {
+      "href": "/gw/prd/reviews/HB9386/form",
+      "methods": ["get"]
+    }
+  },
+  "featured_review_count": 0,
+  "not_recommended_count": 42,
+  "recommended_count": 634,
+  "average_overall_rating": 4.6,
+  "not_helpful_vote_count": 72,
+  "helpful_vote_count": 253,
+  "total_review_count": 676,
+  "overall_rating_range": 5,
+  "ratings_averages": [
+    {
+      "id": "Fit",
+      "value_range": 5,
+      "average_rating": 3.1,
+      "min_label": "タイト過ぎる",
+      "mid_label": "",
+      "max_label": "緩すぎる",
+      "label": "フィット感",
+      "discrete": true
+    },
+    {
+      "id": "Length",
+      "value_range": 5,
+      "average_rating": 3.2,
+      "min_label": "短めの作り",
+      "mid_label": "",
+      "max_label": "長めの作り",
+      "label": "長さ",
+      "discrete": true
+    },
+    {
+      "id": "Comfort",
+      "value_range": 5,
+      "average_rating": 4.3,
+      "min_label": "狭い",
+      "mid_label": "",
+      "max_label": "広い",
+      "label": "幅",
+      "discrete": false
+    },
+    {
+      "id": "Quality",
+      "value_range": 5,
+      "average_rating": 4.1,
+      "min_label": "不満足",
+      "mid_label": "",
+      "max_label": "ちょうどいい",
+      "label": "品質",
+      "discrete": false
+    }
+  ]
+}
