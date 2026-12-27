@@ -4,12 +4,16 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"strings"
+	"time"
 
 	discoveryapp "github.com/Developer-Soriful/adidas-crawler/internal/discovery/application"
 	exportapp "github.com/Developer-Soriful/adidas-crawler/internal/export/application"
 	productapp "github.com/Developer-Soriful/adidas-crawler/internal/product/application"
+	productdomain "github.com/Developer-Soriful/adidas-crawler/internal/product/domain"
 	reviewapp "github.com/Developer-Soriful/adidas-crawler/internal/review/application"
+	reviewdomain "github.com/Developer-Soriful/adidas-crawler/internal/review/domain"
 	sizeapp "github.com/Developer-Soriful/adidas-crawler/internal/size/application"
 
 	sizedomain "github.com/Developer-Soriful/adidas-crawler/internal/size/domain"
@@ -111,57 +115,124 @@ func (useCase *CrawlProductsUseCase) Execute(
 		productURL := candidate.ProductURL
 		productNumber := candidate.ProductNumber
 
-		metadata, err := useCase.productUseCase.Execute(ctx, productURL)
-		if err != nil {
-			report.addFailure(productNumber, productURL, "product_detail", err)
-			continue
-		}
+		metadata, detailErr := useCase.productUseCase.Execute(ctx, productURL)
 
-		product := metadata.Product
-		productNumber = product.ProductNumber
+		var product productdomain.Product
+		var stock sizedomain.ProductStock
+		var reviewSummary reviewdomain.ProductReviewSummary
+		var reviews []reviewdomain.ProductReview
 
-		if strings.TrimSpace(productNumber) == "" {
-			report.addFailure(
-				productNumber,
-				productURL,
-				"product_detail",
-				errors.New("product number is empty in product detail"),
-			)
-			continue
-		}
-
-		stock, stockErr := useCase.stockUseCase.Execute(ctx, productNumber)
-		if stockErr != nil {
+		if detailErr != nil {
 			if ctx.Err() != nil {
 				return report, ctx.Err()
 			}
 
-			report.addFailure(productNumber, productURL, "stock", stockErr)
+			report.addFailure(productNumber, productURL, "product_detail", detailErr)
+
+			// Fall back to the data already collected from the listing page.
+			var categories []string
+
+			if strings.TrimSpace(candidate.Category) != "" {
+				categories = []string{candidate.Category}
+			}
+
+			product = productdomain.Product{
+				ProductNumber: candidate.ProductNumber,
+				URL:           candidate.ProductURL,
+				Name:          candidate.Name,
+				Categories:    categories,
+				CrawledAt:     time.Now().UTC(),
+			}
+
+			if candidate.ImageURL != "" {
+				product.Images = []productdomain.ProductImage{
+					{
+						URL: candidate.ImageURL,
+						Alt: candidate.Name,
+					},
+				}
+			}
+
+			if candidate.Price != nil &&
+				!math.IsNaN(*candidate.Price) &&
+				!math.IsInf(*candidate.Price, 0) &&
+				*candidate.Price >= 0 &&
+				strings.TrimSpace(candidate.Currency) != "" {
+				product.Price = &productdomain.Money{
+					Amount:   int64(math.Round(*candidate.Price)),
+					Currency: candidate.Currency,
+				}
+			}
+
+			// Listing aggregate ratings are kept separate from detailed reviews.
+			if candidate.Rating != nil &&
+				!math.IsNaN(*candidate.Rating) &&
+				!math.IsInf(*candidate.Rating, 0) &&
+				candidate.ReviewCount != nil &&
+				*candidate.ReviewCount >= 0 {
+				reviewSummary.OverallRating = &reviewdomain.Rating{
+					Value: *candidate.Rating,
+					Scale: 5,
+				}
+				reviewSummary.ReviewCount = *candidate.ReviewCount
+			}
+
 			stock = sizedomain.ProductStock{
 				ProductNumber: productNumber,
 			}
-		}
+		} else {
+			product = metadata.Product
+			productNumber = product.ProductNumber
 
-		reviewResult, reviewErr := useCase.reviewUseCase.Execute(
-			ctx,
-			productNumber,
-			metadata.StatisticsURL,
-			metadata.FirstReviewsURL,
-		)
-		if reviewErr != nil {
-			if ctx.Err() != nil {
-				return report, ctx.Err()
+			if strings.TrimSpace(productNumber) == "" {
+				report.addFailure(
+					candidate.ProductNumber,
+					productURL,
+					"product_detail",
+					errors.New("product number is empty in product detail"),
+				)
+				continue
 			}
 
-			report.addFailure(productNumber, productURL, "reviews", reviewErr)
+			stockResult, stockErr := useCase.stockUseCase.Execute(ctx, productNumber)
+			if stockErr != nil {
+				if ctx.Err() != nil {
+					return report, ctx.Err()
+				}
+
+				report.addFailure(productNumber, productURL, "stock", stockErr)
+				stock = sizedomain.ProductStock{
+					ProductNumber: productNumber,
+				}
+			} else {
+				stock = stockResult
+			}
+
+			reviewResult, reviewErr := useCase.reviewUseCase.Execute(
+				ctx,
+				productNumber,
+				metadata.StatisticsURL,
+				metadata.FirstReviewsURL,
+			)
+
+			if reviewErr != nil {
+				if ctx.Err() != nil {
+					return report, ctx.Err()
+				}
+
+				report.addFailure(productNumber, productURL, "reviews", reviewErr)
+			} else {
+				reviewSummary = reviewResult.Summary
+				reviews = reviewResult.Reviews
+			}
 		}
 
 		exportData = append(exportData, exportapp.ProductExportData{
 			Product:       product,
 			Stock:         stock,
 			SizeGuide:     sizedomain.SizeGuide{},
-			ReviewSummary: reviewResult.Summary,
-			Reviews:       reviewResult.Reviews,
+			ReviewSummary: reviewSummary,
+			Reviews:       reviews,
 		})
 	}
 

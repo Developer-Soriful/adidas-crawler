@@ -8,10 +8,12 @@ import (
 	"io"
 	"os"
 	"os/signal"
+	"sort"
 	"strings"
 	"syscall"
 	"time"
 
+	bootstrapapp "github.com/Developer-Soriful/adidas-crawler/internal/bootstrap/application"
 	bootstrapinfra "github.com/Developer-Soriful/adidas-crawler/internal/bootstrap/infrastructure"
 )
 
@@ -72,16 +74,24 @@ func run(
 		if errors.Is(err, flag.ErrHelp) {
 			return nil
 		}
+
 		return err
 	}
 
 	if flags.NArg() > 0 {
-		return fmt.Errorf("unexpected positional arguments: %v", flags.Args())
+		return fmt.Errorf(
+			"unexpected positional arguments: %v",
+			flags.Args(),
+		)
 	}
 
 	selectedMode := strings.ToLower(strings.TrimSpace(*mode))
+
 	if selectedMode != "live" && selectedMode != "fixture" {
-		return fmt.Errorf("invalid mode %q: expected live or fixture", *mode)
+		return fmt.Errorf(
+			"invalid mode %q: expected live or fixture",
+			*mode,
+		)
 	}
 
 	if *limit <= 0 {
@@ -104,6 +114,7 @@ func run(
 	switch selectedMode {
 	case "live":
 		container, err = bootstrapinfra.NewContainer(*maxReviewPages)
+
 	case "fixture":
 		container, err = bootstrapinfra.NewFixtureContainer(
 			*maxReviewPages,
@@ -112,13 +123,21 @@ func run(
 	}
 
 	if err != nil {
-		return fmt.Errorf("initialize %s crawler: %w", selectedMode, err)
+		return fmt.Errorf(
+			"initialize %s crawler: %w",
+			selectedMode,
+			err,
+		)
 	}
 
 	fmt.Fprintln(stdout, "Starting Adidas Japan crawler...")
 	fmt.Fprintf(stdout, "Mode: %s\n", selectedMode)
 	fmt.Fprintf(stdout, "Product limit: %d\n", *limit)
-	fmt.Fprintf(stdout, "Review page limit per product: %d\n", *maxReviewPages)
+	fmt.Fprintf(
+		stdout,
+		"Review page limit per product: %d\n",
+		*maxReviewPages,
+	)
 
 	if selectedMode == "fixture" {
 		fmt.Fprintf(stdout, "Fixture directory: %s\n", *fixtureDir)
@@ -145,26 +164,81 @@ func run(
 		)
 	}
 
-	fmt.Fprintf(stdout, "\nExecution completed in %s\n", duration.Round(time.Second))
-	fmt.Fprintf(stdout, "Products discovered: %d\n", report.DiscoveredCount)
-	fmt.Fprintf(stdout, "Products exported:   %d\n", report.ExportedCount)
-	fmt.Fprintf(stdout, "Product failures:    %d\n", len(report.Failures))
+	fmt.Fprintf(
+		stdout,
+		"\nExecution completed in %s\n",
+		duration.Round(time.Second),
+	)
+	fmt.Fprintf(
+		stdout,
+		"Products discovered: %d\n",
+		report.DiscoveredCount,
+	)
+	fmt.Fprintf(
+		stdout,
+		"Products exported:   %d\n",
+		report.ExportedCount,
+	)
+	fmt.Fprintf(
+		stdout,
+		"Product failures:    %d\n",
+		len(report.Failures),
+	)
 
-	if len(report.Failures) > 0 {
-		fmt.Fprintln(stdout, "\nFailure details:")
-
-		for _, failure := range report.Failures {
-			fmt.Fprintf(
-				stdout,
-				"- Product: %s | Stage: %s | Error: %v\n",
-				failure.ProductNumber,
-				failure.Stage,
-				failure.Err,
-			)
-		}
-	}
+	printFailures(stdout, selectedMode, report.Failures)
 
 	fmt.Fprintf(stdout, "\nExcel workbook: %s\n", *outputPath)
 
 	return nil
+}
+
+func printFailures(
+	stdout io.Writer,
+	mode string,
+	failures []bootstrapapp.ProductFailure,
+) {
+	if len(failures) == 0 {
+		return
+	}
+
+	if mode == "fixture" {
+		failureCounts := make(map[string]int)
+
+		for _, failure := range failures {
+			failureCounts[failure.Stage]++
+		}
+
+		stages := make([]string, 0, len(failureCounts))
+
+		for stage := range failureCounts {
+			stages = append(stages, stage)
+		}
+
+		sort.Strings(stages)
+
+		fmt.Fprintln(stdout, "\nFailure summary:")
+
+		for _, stage := range stages {
+			fmt.Fprintf(
+				stdout,
+				"- %s: %d\n",
+				stage,
+				failureCounts[stage],
+			)
+		}
+
+		return
+	}
+
+	fmt.Fprintln(stdout, "\nFailure details:")
+
+	for _, failure := range failures {
+		fmt.Fprintf(
+			stdout,
+			"- Product: %s | Stage: %s | Error: %v\n",
+			failure.ProductNumber,
+			failure.Stage,
+			failure.Err,
+		)
+	}
 }

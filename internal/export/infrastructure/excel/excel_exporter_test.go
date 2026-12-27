@@ -225,8 +225,17 @@ func TestExcelExporter_Export(t *testing.T) {
 		file := openTestWorkbook(t, outputPath)
 		defer file.Close()
 
-		assertCell(t, file, "Sizes", "A2", "HB9386")
-		assertCell(t, file, "Sizes", "G2", "OUT_OF_STOCK")
+		rows, err := file.GetRows("Sizes")
+		if err != nil {
+			t.Fatalf("GetRows() error = %v", err)
+		}
+
+		if len(rows) != 1 {
+			t.Fatalf(
+				"expected header only for empty stock and size guide, got %d rows",
+				len(rows),
+			)
+		}
 	})
 
 	t.Run("rejects empty product data", func(t *testing.T) {

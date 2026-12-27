@@ -1,14 +1,18 @@
 package infrastructure
 
 import (
+	"bytes"
 	"context"
 	"fmt"
 	"os"
 	"path/filepath"
+	"sort"
+	"strconv"
 	"strings"
 	"time"
 
 	discoverydomain "github.com/Developer-Soriful/adidas-crawler/internal/discovery/domain"
+	discoveryadidas "github.com/Developer-Soriful/adidas-crawler/internal/discovery/infrastructure/adidas"
 	productapp "github.com/Developer-Soriful/adidas-crawler/internal/product/application"
 	productadidas "github.com/Developer-Soriful/adidas-crawler/internal/product/infrastructure/adidas"
 	reviewapp "github.com/Developer-Soriful/adidas-crawler/internal/review/application"
@@ -41,9 +45,8 @@ func (p *FixtureProvider) readFixture(name string) ([]byte, error) {
 	return data, nil
 }
 
-// Discover returns the explicitly selected product represented by the
-// available detail fixture. It does not claim that the product came from
-// the listing fixture.
+// Discover returns unique product candidates parsed from local listing HTML
+// fixtures. It does not perform live website crawling.
 func (p *FixtureProvider) Discover(
 	ctx context.Context,
 	limit int,
@@ -56,33 +59,126 @@ func (p *FixtureProvider) Discover(
 		return nil, fmt.Errorf("product discovery limit must be greater than zero")
 	}
 
-	data, err := p.readFixture("product_detail_HB9386.json")
+	entries, err := os.ReadDir(p.fixtureDir)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("read fixture directory: %w", err)
 	}
 
-	result, err := productadidas.ParseProductDetailWithMetadata(data)
-	if err != nil {
-		return nil, fmt.Errorf("parse product detail fixture: %w", err)
+	type listingFixture struct {
+		pageNumber int
+		filePath   string
 	}
 
-	product := result.Product
+	fixtures := make([]listingFixture, 0)
 
-	if strings.TrimSpace(product.ProductNumber) == "" ||
-		strings.TrimSpace(product.URL) == "" {
-		return nil, fmt.Errorf("product detail fixture has no product number or URL")
+	const prefix = "men_sneakers_page"
+	const suffix = ".html"
+
+	for _, entry := range entries {
+		if entry.IsDir() {
+			continue
+		}
+
+		name := entry.Name()
+
+		if !strings.HasPrefix(name, prefix) ||
+			!strings.HasSuffix(name, suffix) {
+			continue
+		}
+
+		pageNumberText := strings.TrimSuffix(
+			strings.TrimPrefix(name, prefix),
+			suffix,
+		)
+
+		pageNumber, err := strconv.Atoi(pageNumberText)
+		if err != nil || pageNumber <= 0 {
+			continue
+		}
+
+		fixtures = append(fixtures, listingFixture{
+			pageNumber: pageNumber,
+			filePath:   filepath.Join(p.fixtureDir, name),
+		})
 	}
 
-	category := strings.Join(product.Categories, " > ")
+	if len(fixtures) == 0 {
+		return nil, fmt.Errorf("no listing HTML fixtures found in %s", p.fixtureDir)
+	}
 
-	return []discoverydomain.ProductCandidate{
-		{
-			ProductNumber: product.ProductNumber,
-			ProductURL:    product.URL,
-			Category:      category,
-			DiscoveredAt:  time.Now().UTC(),
-		},
-	}, nil
+	sort.Slice(fixtures, func(i, j int) bool {
+		return fixtures[i].pageNumber < fixtures[j].pageNumber
+	})
+
+	candidates := make([]discoverydomain.ProductCandidate, 0, limit)
+	seenProducts := make(map[string]struct{}, limit)
+
+	for _, fixture := range fixtures {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
+
+		data, err := os.ReadFile(fixture.filePath)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"read listing fixture page %d: %w",
+				fixture.pageNumber,
+				err,
+			)
+		}
+
+		page, err := discoveryadidas.ParseListingPage(
+			bytes.NewReader(data),
+			"https://www.adidas.jp",
+		)
+		if err != nil {
+			return nil, fmt.Errorf(
+				"parse listing fixture page %d: %w",
+				fixture.pageNumber,
+				err,
+			)
+		}
+
+		discoveredAt := time.Now().UTC()
+
+		for _, product := range page.Products {
+			if err := ctx.Err(); err != nil {
+				return nil, err
+			}
+
+			productNumber := strings.TrimSpace(product.ProductNumber)
+			productURL := strings.TrimSpace(product.ProductURL)
+
+			if productNumber == "" || productURL == "" {
+				continue
+			}
+
+			if _, exists := seenProducts[productNumber]; exists {
+				continue
+			}
+
+			seenProducts[productNumber] = struct{}{}
+
+			candidates = append(candidates, discoverydomain.ProductCandidate{
+				ProductNumber: productNumber,
+				ProductURL:    productURL,
+				Category:      page.Category,
+				Name:          product.Name,
+				ImageURL:      product.ImageURL,
+				Price:         product.Price,
+				Currency:      product.Currency,
+				Rating:        product.Rating,
+				ReviewCount:   product.ReviewCount,
+				DiscoveredAt:  discoveredAt,
+			})
+
+			if len(candidates) >= limit {
+				return candidates, nil
+			}
+		}
+	}
+
+	return candidates, nil
 }
 
 func (p *FixtureProvider) FetchProductDetailWithMetadata(
@@ -105,13 +201,20 @@ func (p *FixtureProvider) FetchProductDetailWithMetadata(
 			err,
 		)
 	}
+	requestedURL := strings.TrimSpace(productURL)
+	fixtureURL := strings.TrimSpace(result.Product.URL)
 
-	if strings.TrimSpace(productURL) != "" &&
-		productURL != result.Product.URL {
+	if requestedURL == "" {
+		return productapp.ProductDetailMetadata{}, fmt.Errorf(
+			"product URL is required to read detail fixture",
+		)
+	}
+
+	if requestedURL != fixtureURL {
 		return productapp.ProductDetailMetadata{}, fmt.Errorf(
 			"fixture product URL mismatch: requested %s, fixture contains %s",
-			productURL,
-			result.Product.URL,
+			requestedURL,
+			fixtureURL,
 		)
 	}
 
@@ -160,7 +263,15 @@ func (p *FixtureProvider) FetchReviewStatistics(
 	if err := ctx.Err(); err != nil {
 		return reviewdomain.ProductReviewSummary{}, err
 	}
+	expectedURL := "https://www.adidas.jp/gw/prd/reviews/HB9386/statistics/14245"
 
+	if strings.TrimSpace(statisticsURL) != expectedURL {
+		return reviewdomain.ProductReviewSummary{}, fmt.Errorf(
+			"review statistics fixture URL mismatch: requested %s, fixture supports %s",
+			statisticsURL,
+			expectedURL,
+		)
+	}
 	data, err := p.readFixture("product_review_statistics_HB9386.json")
 	if err != nil {
 		return reviewdomain.ProductReviewSummary{}, err
@@ -184,7 +295,15 @@ func (p *FixtureProvider) FetchReviewPage(
 	if err := ctx.Err(); err != nil {
 		return reviewapp.ReviewPage{}, err
 	}
+	expectedURL := "https://www.adidas.jp/gw/prd/reviews/HB9386"
 
+	if strings.TrimSpace(pageURL) != expectedURL {
+		return reviewapp.ReviewPage{}, fmt.Errorf(
+			"review page fixture URL mismatch: requested %s, fixture supports %s",
+			pageURL,
+			expectedURL,
+		)
+	}
 	data, err := p.readFixture("product_reviews_HB9386.json")
 	if err != nil {
 		return reviewapp.ReviewPage{}, err

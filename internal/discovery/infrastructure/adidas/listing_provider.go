@@ -110,6 +110,12 @@ func (p *ProductDiscoveryProvider) Discover(
 				ProductNumber: product.ProductNumber,
 				ProductURL:    validProductURL,
 				Category:      page.Category,
+				Name:          product.Name,
+				ImageURL:      product.ImageURL,
+				Price:         product.Price,
+				Currency:      product.Currency,
+				Rating:        product.Rating,
+				ReviewCount:   product.ReviewCount,
 				DiscoveredAt:  discoveredAt,
 			})
 

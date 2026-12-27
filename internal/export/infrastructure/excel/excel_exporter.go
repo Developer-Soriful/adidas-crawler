@@ -51,7 +51,7 @@ func (e *ExcelExporter) Export(
 	}
 	defer wb.file.Close()
 
-	for index, item := range data {
+	for _, item := range data {
 		if err := ctx.Err(); err != nil {
 			return err
 		}
@@ -91,7 +91,6 @@ func (e *ExcelExporter) Export(
 			return fmt.Errorf("export coordinated products for %s: %w", productNumber, err)
 		}
 
-		_ = index
 	}
 
 	if err := ctx.Err(); err != nil {
@@ -267,22 +266,6 @@ func writeSizes(
 		}
 	}
 
-	if len(stock.Variants) == 0 && len(sizeGuide.Variants) == 0 {
-		return wb.appendRow("Sizes", []interface{}{
-			product.ProductNumber,
-			product.URL,
-			sizeGuide.SenseOfSize,
-			"",
-			"",
-			false,
-			stock.Status,
-			0,
-			"",
-			"",
-			"",
-		})
-	}
-
 	return nil
 }
 
@@ -320,6 +303,14 @@ func writeReviewSummary(
 	productNumber string,
 	summary reviewdomain.ProductReviewSummary,
 ) error {
+	if summary.OverallRating == nil &&
+		summary.ReviewCount == 0 &&
+		summary.RecommendedRate == nil &&
+		summary.RecommendedCount == 0 &&
+		summary.NotRecommendedCount == 0 &&
+		len(summary.Dimensions) == 0 {
+		return nil
+	}
 	var overallRating, ratingScale, recommendedRate interface{}
 
 	if summary.OverallRating != nil {

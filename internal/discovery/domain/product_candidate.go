@@ -2,11 +2,16 @@ package domain
 
 import "time"
 
-// PRODUCT CANDIDATE REPRESENTS A PRODUCT DISCOVERED FROM A LISTING PAGE
-
+// ProductCandidate represents a product discovered from a listing page.
 type ProductCandidate struct {
 	ProductNumber string
 	ProductURL    string
 	Category      string
+	Name          string
+	ImageURL      string
+	Price         *float64
+	Currency      string
+	Rating        *float64
+	ReviewCount   *int
 	DiscoveredAt  time.Time
 }

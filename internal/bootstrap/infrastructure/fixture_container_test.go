@@ -26,16 +26,22 @@ func TestFixtureContainer_ExportsExpectedWorkbook(t *testing.T) {
 		t.Fatalf("Execute() error = %v", err)
 	}
 
-	if report.DiscoveredCount != 1 {
-		t.Errorf("DiscoveredCount = %d, want 1", report.DiscoveredCount)
+	if report.DiscoveredCount != 245 {
+		t.Errorf("DiscoveredCount = %d, want 245", report.DiscoveredCount)
 	}
 
-	if report.ExportedCount != 1 {
-		t.Errorf("ExportedCount = %d, want 1", report.ExportedCount)
+	if report.ExportedCount != 245 {
+		t.Errorf("ExportedCount = %d, want 245", report.ExportedCount)
 	}
 
-	if len(report.Failures) != 0 {
-		t.Errorf("Failures = %d, want 0", len(report.Failures))
+	if len(report.Failures) != 245 {
+		t.Fatalf("Failures = %d, want 245", len(report.Failures))
+	}
+
+	for _, failure := range report.Failures {
+		if failure.Stage != "product_detail" {
+			t.Errorf("failure stage = %q, want product_detail", failure.Stage)
+		}
 	}
 
 	file, err := excelize.OpenFile(outputPath)
@@ -45,10 +51,10 @@ func TestFixtureContainer_ExportsExpectedWorkbook(t *testing.T) {
 	defer file.Close()
 
 	expectedRows := map[string]int{
-		"Products":             2,
-		"Sizes":                12,
-		"Reviews":              21,
-		"Review Summary":       2,
+		"Products":             246,
+		"Sizes":                1,
+		"Reviews":              1,
+		"Review Summary":       128,
 		"Coordinated Products": 1,
 	}
 
@@ -59,12 +65,7 @@ func TestFixtureContainer_ExportsExpectedWorkbook(t *testing.T) {
 		}
 
 		if len(rows) != expected {
-			t.Errorf(
-				"Sheet %q has %d rows, want %d",
-				sheet,
-				len(rows),
-				expected,
-			)
+			t.Errorf("Sheet %q has %d rows, want %d", sheet, len(rows), expected)
 		}
 	}
 
@@ -73,28 +74,58 @@ func TestFixtureContainer_ExportsExpectedWorkbook(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if products[1][0] != "HB9386" {
-		t.Errorf("Product number = %q, want HB9386", products[1][0])
+	seen := make(map[string]struct{}, 245)
+
+	for i, row := range products[1:] {
+		if len(row) == 0 || row[0] == "" {
+			t.Errorf("product row %d has empty product number", i+2)
+			continue
+		}
+
+		productNumber := row[0]
+
+		if _, exists := seen[productNumber]; exists {
+			t.Errorf("duplicate product number %q", productNumber)
+		}
+
+		seen[productNumber] = struct{}{}
+
+		if productNumber == "HB9386" {
+			t.Error("HB9386 must not be attached to listing products")
+		}
 	}
 
-	summary, err := file.GetRows("Review Summary")
+	if len(seen) != 245 {
+		t.Errorf("unique products = %d, want 245", len(seen))
+	}
+
+	summaries, err := file.GetRows("Review Summary")
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	if summary[1][0] != "HB9386" {
-		t.Errorf("Summary product number = %q, want HB9386", summary[1][0])
-	}
+	summaryProducts := make(map[string]struct{}, len(summaries)-1)
 
-	if summary[1][1] != "4.6" {
-		t.Errorf("Overall rating = %q, want 4.6", summary[1][1])
-	}
+	for i, row := range summaries[1:] {
+		if len(row) == 0 || row[0] == "" {
+			t.Errorf("review summary row %d has empty product number", i+2)
+			continue
+		}
 
-	if summary[1][3] != "676" {
-		t.Errorf("Review count = %q, want 676", summary[1][3])
-	}
+		productNumber := row[0]
 
-	if summary[1][5] != "634" {
-		t.Errorf("Recommended count = %q, want 634", summary[1][5])
+		if productNumber == "HB9386" {
+			t.Error("HB9386 review summary must not be attached to listing products")
+		}
+
+		if _, exists := seen[productNumber]; !exists {
+			t.Errorf("review summary product %q does not exist in Products sheet", productNumber)
+		}
+
+		if _, exists := summaryProducts[productNumber]; exists {
+			t.Errorf("duplicate review summary for product %q", productNumber)
+		}
+
+		summaryProducts[productNumber] = struct{}{}
 	}
 }

@@ -327,8 +327,24 @@ func TestCrawlProductsExportsSuccessfulProduct(t *testing.T) {
 	}
 }
 
-func TestCrawlProductsSkipsProductWhenDetailFails(t *testing.T) {
-	deps := newCrawlTestDependencies(t, oneCrawlCandidate())
+func TestCrawlProductsExportsListingFallbackWhenDetailFails(t *testing.T) {
+	price := 4980.0
+	rating := 4.6
+	reviewCount := 120
+
+	candidate := discoverydomain.ProductCandidate{
+		ProductNumber: "HB9386",
+		ProductURL:    "https://www.adidas.jp/products/HB9386/",
+		Category:      "Men > Sneakers",
+		Name:          "Adicolor Test Shoes",
+		ImageURL:      "https://example.com/shoe.jpg",
+		Price:         &price,
+		Currency:      "JPY",
+		Rating:        &rating,
+		ReviewCount:   &reviewCount,
+	}
+
+	deps := newCrawlTestDependencies(t, []discoverydomain.ProductCandidate{candidate})
 	deps.metadataProvider.err = errors.New("detail API failed")
 
 	report, err := deps.useCase.Execute(
@@ -336,24 +352,84 @@ func TestCrawlProductsSkipsProductWhenDetailFails(t *testing.T) {
 		1,
 		filepath.Join(t.TempDir(), "products.xlsx"),
 	)
-
-	if !errors.Is(err, ErrNoProductsExported) {
-		t.Fatalf("expected ErrNoProductsExported, got %v", err)
+	if err != nil {
+		t.Fatalf("expected listing fallback export, got error: %v", err)
 	}
 
-	detailFailure := reportFailure(report, "product_detail")
-	if !errors.Is(detailFailure, deps.metadataProvider.err) {
-		t.Fatal("expected product detail failure to be recorded")
+	if report.ExportedCount != 1 {
+		t.Fatalf("expected 1 exported product, got %d", report.ExportedCount)
 	}
 
-	if report.ExportedCount != 0 {
-		t.Errorf("expected 0 exported products, got %d", report.ExportedCount)
+	if len(report.Failures) != 1 || report.Failures[0].Stage != "product_detail" {
+		t.Fatalf("expected one product_detail failure, got %+v", report.Failures)
 	}
 
-	if deps.exporter.calls != 0 {
-		t.Errorf("exporter should not be called, got %d calls", deps.exporter.calls)
+	if deps.exporter.calls != 1 {
+		t.Fatalf("expected exporter to be called once, got %d", deps.exporter.calls)
+	}
+
+	if len(deps.exporter.data) != 1 {
+		t.Fatalf("expected 1 exported data item, got %d", len(deps.exporter.data))
+	}
+
+	exported := deps.exporter.data[0]
+
+	if exported.Product.ProductNumber != candidate.ProductNumber {
+		t.Errorf("ProductNumber = %q, want %q", exported.Product.ProductNumber, candidate.ProductNumber)
+	}
+
+	if exported.Product.Name != candidate.Name {
+		t.Errorf("Name = %q, want %q", exported.Product.Name, candidate.Name)
+	}
+	if exported.Product.URL != "https://www.adidas.jp/products/HB9386" {
+		t.Errorf("URL = %q, want %q", exported.Product.URL, "https://www.adidas.jp/products/HB9386")
+	}
+
+	if len(exported.Product.Categories) != 1 ||
+		exported.Product.Categories[0] != candidate.Category {
+		t.Errorf("Categories = %v, want [%q]", exported.Product.Categories, candidate.Category)
+	}
+
+	if exported.Product.CrawledAt.IsZero() {
+		t.Error("expected CrawledAt to be set")
+	}
+	if len(exported.Product.Images) != 1 || exported.Product.Images[0].URL != candidate.ImageURL {
+		t.Errorf("listing image was not preserved: %+v", exported.Product.Images)
+	}
+
+	if exported.Product.Price == nil {
+		t.Fatal("expected listing price to be preserved")
+	}
+
+	if exported.Product.Price.Amount != 4980 || exported.Product.Price.Currency != "JPY" {
+		t.Errorf("Price = %+v, want 4980 JPY", exported.Product.Price)
+	}
+
+	if exported.ReviewSummary.OverallRating == nil {
+		t.Fatal("expected listing aggregate rating to be preserved")
+	}
+
+	if exported.ReviewSummary.OverallRating.Value != rating {
+		t.Errorf("Rating = %v, want %v", exported.ReviewSummary.OverallRating.Value, rating)
+	}
+
+	if exported.ReviewSummary.ReviewCount != reviewCount {
+		t.Errorf("ReviewCount = %d, want %d", exported.ReviewSummary.ReviewCount, reviewCount)
+	}
+
+	if len(exported.Stock.Variants) != 0 {
+		t.Errorf("expected no fabricated stock variants, got %d", len(exported.Stock.Variants))
+	}
+
+	if len(exported.Reviews) != 0 {
+		t.Errorf("expected no fabricated detailed reviews, got %d", len(exported.Reviews))
+	}
+
+	if deps.stockProvider.calls != 0 || deps.reviewPageProvider.calls != 0 || deps.statsProvider.calls != 0 {
+		t.Error("stock and review providers must not be called when product detail fails")
 	}
 }
+
 func TestCrawlProductsExportsProductWhenStockFails(t *testing.T) {
 	deps := newCrawlTestDependencies(t, oneCrawlCandidate())
 	deps.stockProvider.err = errors.New("stock API failed")
@@ -431,7 +507,7 @@ func TestCrawlProductsReturnsErrorWhenNoProductsDiscovered(t *testing.T) {
 	}
 }
 
-func TestCrawlProductsReturnsErrorWhenAllProductDetailsFail(t *testing.T) {
+func TestCrawlProductsExportsListingFallbackWhenAllDetailsFail(t *testing.T) {
 	deps := newCrawlTestDependencies(t, oneCrawlCandidate())
 	deps.metadataProvider.err = errors.New("detail API failed")
 
@@ -441,12 +517,16 @@ func TestCrawlProductsReturnsErrorWhenAllProductDetailsFail(t *testing.T) {
 		filepath.Join(t.TempDir(), "products.xlsx"),
 	)
 
-	if !errors.Is(err, ErrNoProductsExported) {
-		t.Fatalf("expected ErrNoProductsExported, got %v", err)
+	if err != nil {
+		t.Fatalf("expected listing fallback export, got error: %v", err)
 	}
 
-	if report.ExportedCount != 0 {
-		t.Errorf("expected 0 exported products, got %d", report.ExportedCount)
+	if report.ExportedCount != 1 {
+		t.Errorf("expected 1 exported product, got %d", report.ExportedCount)
+	}
+
+	if deps.exporter.calls != 1 {
+		t.Errorf("expected exporter to be called once, got %d", deps.exporter.calls)
 	}
 }
 
