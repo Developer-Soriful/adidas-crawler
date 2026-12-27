@@ -14,8 +14,8 @@ var (
 )
 
 type adidasStatisticsResponse struct {
-	NotRecommendedCount  int     `json:"not_recommended_count"`
-	RecommendedCount     int     `json:"recommended_count"`
+	NotRecommendedCount  *int    `json:"not_recommended_count"`
+	RecommendedCount     *int    `json:"recommended_count"`
 	AverageOverallRating float64 `json:"average_overall_rating"`
 	TotalReviewCount     int     `json:"total_review_count"`
 	OverallRatingRange   float64 `json:"overall_rating_range"`
@@ -64,8 +64,8 @@ func ParseReviewStatistics(data []byte) (domain.ProductReviewSummary, error) {
 
 	var recommendedRate *float64
 
-	if response.TotalReviewCount > 0 {
-		rate := float64(response.RecommendedCount) /
+	if response.TotalReviewCount > 0 && response.RecommendedCount != nil {
+		rate := float64(*response.RecommendedCount) /
 			float64(response.TotalReviewCount) * 100
 
 		recommendedRate = &rate

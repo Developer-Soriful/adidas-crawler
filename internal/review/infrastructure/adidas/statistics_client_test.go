@@ -129,12 +129,12 @@ func TestStatisticsClientFetchesStatistics(t *testing.T) {
 		t.Errorf("expected 676 reviews, got %d", summary.ReviewCount)
 	}
 
-	if summary.RecommendedCount != 634 {
-		t.Errorf("expected 634 recommendations, got %d", summary.RecommendedCount)
+	if summary.RecommendedCount == nil || *summary.RecommendedCount != 634 {
+		t.Errorf("expected 634 recommendations, got %v", summary.RecommendedCount)
 	}
 
-	if summary.NotRecommendedCount != 42 {
-		t.Errorf("expected 42 not recommended, got %d", summary.NotRecommendedCount)
+	if summary.NotRecommendedCount == nil || *summary.NotRecommendedCount != 42 {
+		t.Errorf("expected 42 not recommended, got %v", summary.NotRecommendedCount)
 	}
 
 	if summary.RecommendedRate == nil || *summary.RecommendedRate < 93.78 || *summary.RecommendedRate > 93.79 {

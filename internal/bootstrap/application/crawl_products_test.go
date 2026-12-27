@@ -417,6 +417,19 @@ func TestCrawlProductsExportsListingFallbackWhenDetailFails(t *testing.T) {
 		t.Errorf("ReviewCount = %d, want %d", exported.ReviewSummary.ReviewCount, reviewCount)
 	}
 
+	if exported.ReviewSummary.RecommendedRate != nil {
+		t.Errorf("RecommendedRate = %v, want nil", *exported.ReviewSummary.RecommendedRate)
+	}
+
+	if exported.ReviewSummary.RecommendedCount != nil ||
+		exported.ReviewSummary.NotRecommendedCount != nil {
+		t.Errorf(
+			"recommendation counts = %v / %v, want nil / nil",
+			exported.ReviewSummary.RecommendedCount,
+			exported.ReviewSummary.NotRecommendedCount,
+		)
+	}
+
 	if len(exported.Stock.Variants) != 0 {
 		t.Errorf("expected no fabricated stock variants, got %d", len(exported.Stock.Variants))
 	}

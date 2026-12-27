@@ -59,9 +59,11 @@ func TestFetchStatisticsRejectsEmptyURL(t *testing.T) {
 }
 
 func TestFetchStatisticsReturnsSummary(t *testing.T) {
+	recommendedCount := 634
+
 	expected := domain.ProductReviewSummary{
 		ReviewCount:      676,
-		RecommendedCount: 634,
+		RecommendedCount: &recommendedCount,
 	}
 
 	provider := &mockStatisticsProvider{
@@ -86,9 +88,9 @@ func TestFetchStatisticsReturnsSummary(t *testing.T) {
 			expected.ReviewCount, actual.ReviewCount)
 	}
 
-	if actual.RecommendedCount != expected.RecommendedCount {
-		t.Errorf("expected recommended count %d, got %d",
-			expected.RecommendedCount, actual.RecommendedCount)
+	if actual.RecommendedCount == nil || *actual.RecommendedCount != recommendedCount {
+		t.Errorf("expected recommended count %d, got %v",
+			recommendedCount, actual.RecommendedCount)
 	}
 
 	if provider.calls != 1 {

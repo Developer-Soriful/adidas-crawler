@@ -318,12 +318,15 @@ func writeReviewSummary(
 	if summary.OverallRating == nil &&
 		summary.ReviewCount == 0 &&
 		summary.RecommendedRate == nil &&
-		summary.RecommendedCount == 0 &&
-		summary.NotRecommendedCount == 0 &&
+		summary.RecommendedCount == nil &&
+		summary.NotRecommendedCount == nil &&
 		len(summary.Dimensions) == 0 {
 		return nil
 	}
-	var overallRating, ratingScale, recommendedRate interface{}
+	var (
+		overallRating, ratingScale, recommendedRate interface{}
+		recommendedCount, notRecommendedCount       interface{}
+	)
 
 	if summary.OverallRating != nil {
 		overallRating = summary.OverallRating.Value
@@ -334,14 +337,22 @@ func writeReviewSummary(
 		recommendedRate = *summary.RecommendedRate
 	}
 
+	if summary.RecommendedCount != nil {
+		recommendedCount = *summary.RecommendedCount
+	}
+
+	if summary.NotRecommendedCount != nil {
+		notRecommendedCount = *summary.NotRecommendedCount
+	}
+
 	return wb.appendRow("Review Summary", []interface{}{
 		productNumber,
 		overallRating,
 		ratingScale,
 		summary.ReviewCount,
 		recommendedRate,
-		summary.RecommendedCount,
-		summary.NotRecommendedCount,
+		recommendedCount,
+		notRecommendedCount,
 		dimensionValue(summary.Dimensions, "fit"),
 		dimensionValue(summary.Dimensions, "length"),
 		dimensionValue(summary.Dimensions, "quality", "material"),

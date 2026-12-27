@@ -2,6 +2,7 @@ package infrastructure
 
 import (
 	"context"
+	"fmt"
 	"path/filepath"
 	"testing"
 
@@ -127,5 +128,23 @@ func TestFixtureContainer_ExportsExpectedWorkbook(t *testing.T) {
 		}
 
 		summaryProducts[productNumber] = struct{}{}
+	}
+
+	for row := 2; row <= len(summaries); row++ {
+		for _, column := range []string{"E", "F", "G"} {
+			cell := fmt.Sprintf("%s%d", column, row)
+			got, err := file.GetCellValue("Review Summary", cell)
+			if err != nil {
+				t.Fatalf("GetCellValue(Review Summary.%s) error = %v", cell, err)
+			}
+
+			if got != "" {
+				t.Errorf(
+					"Review Summary.%s = %q, want blank for unavailable recommendation data",
+					cell,
+					got,
+				)
+			}
+		}
 	}
 }

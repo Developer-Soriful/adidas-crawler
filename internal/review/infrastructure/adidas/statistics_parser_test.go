@@ -32,12 +32,12 @@ func TestParseReviewStatisticsFixture(t *testing.T) {
 		t.Errorf("expected rating scale 5, got %v", summary.OverallRating.Scale)
 	}
 
-	if summary.RecommendedCount != 634 {
-		t.Errorf("expected 634 recommended, got %d", summary.RecommendedCount)
+	if summary.RecommendedCount == nil || *summary.RecommendedCount != 634 {
+		t.Errorf("expected 634 recommended, got %v", summary.RecommendedCount)
 	}
 
-	if summary.NotRecommendedCount != 42 {
-		t.Errorf("expected 42 not recommended, got %d", summary.NotRecommendedCount)
+	if summary.NotRecommendedCount == nil || *summary.NotRecommendedCount != 42 {
+		t.Errorf("expected 42 not recommended, got %v", summary.NotRecommendedCount)
 	}
 
 	if summary.RecommendedRate == nil {
@@ -76,6 +76,72 @@ func TestParseReviewStatisticsFixture(t *testing.T) {
 				dimension.Rating.Value,
 			)
 		}
+	}
+}
+
+func TestParseReviewStatisticsPreservesMeasuredZeroRecommendationCounts(t *testing.T) {
+	summary, err := ParseReviewStatistics([]byte(`{
+		"average_overall_rating": 4.2,
+		"total_review_count": 7,
+		"recommended_count": 0,
+		"not_recommended_count": 0,
+		"overall_rating_range": 5,
+		"ratings_averages": []
+	}`))
+	if err != nil {
+		t.Fatalf("ParseReviewStatistics() error = %v", err)
+	}
+
+	if summary.RecommendedCount == nil || *summary.RecommendedCount != 0 {
+		t.Errorf("expected measured zero recommended count, got %v", summary.RecommendedCount)
+	}
+
+	if summary.NotRecommendedCount == nil || *summary.NotRecommendedCount != 0 {
+		t.Errorf("expected measured zero not recommended count, got %v", summary.NotRecommendedCount)
+	}
+
+	if summary.RecommendedRate == nil || *summary.RecommendedRate != 0 {
+		t.Errorf("expected measured zero recommendation rate, got %v", summary.RecommendedRate)
+	}
+
+	if summary.OverallRating == nil || summary.OverallRating.Value != 4.2 {
+		t.Errorf("expected preserved overall rating 4.2, got %+v", summary.OverallRating)
+	}
+
+	if summary.ReviewCount != 7 {
+		t.Errorf("expected preserved review count 7, got %d", summary.ReviewCount)
+	}
+}
+
+func TestParseReviewStatisticsLeavesMissingRecommendationCountsUnavailable(t *testing.T) {
+	summary, err := ParseReviewStatistics([]byte(`{
+		"average_overall_rating": 4.4,
+		"total_review_count": 10,
+		"overall_rating_range": 5,
+		"ratings_averages": []
+	}`))
+	if err != nil {
+		t.Fatalf("ParseReviewStatistics() error = %v", err)
+	}
+
+	if summary.RecommendedCount != nil {
+		t.Errorf("expected unavailable recommended count, got %v", *summary.RecommendedCount)
+	}
+
+	if summary.NotRecommendedCount != nil {
+		t.Errorf("expected unavailable not recommended count, got %v", *summary.NotRecommendedCount)
+	}
+
+	if summary.RecommendedRate != nil {
+		t.Errorf("expected unavailable recommendation rate, got %v", *summary.RecommendedRate)
+	}
+
+	if summary.OverallRating == nil || summary.OverallRating.Value != 4.4 {
+		t.Errorf("expected preserved overall rating 4.4, got %+v", summary.OverallRating)
+	}
+
+	if summary.ReviewCount != 10 {
+		t.Errorf("expected preserved review count 10, got %d", summary.ReviewCount)
 	}
 }
 

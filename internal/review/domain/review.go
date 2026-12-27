@@ -24,8 +24,8 @@ type ProductReviewSummary struct {
 	OverallRating       *Rating
 	ReviewCount         int
 	RecommendedRate     *float64
-	RecommendedCount    int
-	NotRecommendedCount int
+	RecommendedCount    *int
+	NotRecommendedCount *int
 	Dimensions          []RatingDimension
 }
 

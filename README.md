@@ -145,6 +145,12 @@ Specify a different fixture directory:
 go run ./cmd/crawler -mode fixture -fixture-dir testdata -output output/adidas_fixture.xlsx
 ```
 
+Regenerate the assessment workbook used for final review:
+
+```bash
+go run ./cmd/crawler -mode fixture -fixture-dir testdata -limit 250 -output output/adidas_products_assessment_final.xlsx
+```
+
 #### Included fixture coverage
 
 The current fixture dataset contains:
@@ -192,7 +198,7 @@ The crawler generates an `.xlsx` workbook containing five sheets:
 | Review Summary | Overall rating, review count, recommendation rate, and rating dimensions |
 | Coordinated Products | Related or coordinated product information when available |
 
-Unavailable information is left empty rather than fabricated.
+Unavailable information is left empty rather than fabricated. In `Review Summary`, unavailable recommendation rates and counts are left blank rather than written as zero, while explicitly measured zero values are preserved as `0`.
 
 ### Current fixture export results
 
@@ -203,10 +209,10 @@ The current fixture dataset produces the following workbook structure:
 | Products | 245 | Listing-level product records |
 | Sizes | 0 | No matching size/stock data for the 245 listing products |
 | Reviews | 0 | No matching individual-review data for the 245 listing products |
-| Review Summary | 127 | Products with listing-level aggregate rating and review-count data |
+| Review Summary | 127 | Products with listing-level aggregate rating and review-count data; recommendation breakdowns are unavailable and blank |
 | Coordinated Products | 0 | No coordinated product data available for the 245 listing products |
 
-The 127 review-summary rows are a subset of the 245 discovered products. They contain aggregate listing data, not individual customer reviews.
+The 127 review-summary rows are a subset of the 245 discovered products. They contain aggregate listing data, not individual customer reviews or recommendation-breakdown counts.
 
 These figures describe the current local fixture export, not a live Adidas crawl.
 

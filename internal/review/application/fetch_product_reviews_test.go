@@ -65,10 +65,12 @@ func newTestProductReviewsUseCase(
 		t.Fatal(err)
 	}
 
+	recommendedCount := 634
+
 	statisticsProvider := &fixedStatisticsProvider{
 		summary: domain.ProductReviewSummary{
 			ReviewCount:      676,
-			RecommendedCount: 634,
+			RecommendedCount: &recommendedCount,
 		},
 		err: statisticsErr,
 	}

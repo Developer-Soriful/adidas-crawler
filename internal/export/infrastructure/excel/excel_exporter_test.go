@@ -74,9 +74,67 @@ func TestExcelExporter_Export(t *testing.T) {
 
 		assertCell(t, file, "Review Summary", "A2", "HB9386")
 		assertCell(t, file, "Review Summary", "B2", "4.5")
+		assertCell(t, file, "Review Summary", "E2", "0.92")
+		assertCell(t, file, "Review Summary", "F2", "9")
+		assertCell(t, file, "Review Summary", "G2", "1")
 
 		assertCell(t, file, "Coordinated Products", "A2", "HB9386")
 		assertCell(t, file, "Coordinated Products", "B2", "COORD-001")
+	})
+
+	t.Run("leaves unavailable recommendation counts blank", func(t *testing.T) {
+		outputPath := filepath.Join(t.TempDir(), "unavailable-recommendations.xlsx")
+
+		data := newTestProductExportData("HB9386")
+		data.ReviewSummary.RecommendedRate = nil
+		data.ReviewSummary.RecommendedCount = nil
+		data.ReviewSummary.NotRecommendedCount = nil
+
+		err := NewExcelExporter().Export(
+			context.Background(),
+			[]application.ProductExportData{data},
+			outputPath,
+		)
+		if err != nil {
+			t.Fatalf("Export() error = %v", err)
+		}
+
+		file := openTestWorkbook(t, outputPath)
+		defer file.Close()
+
+		assertCell(t, file, "Review Summary", "B2", "4.5")
+		assertCell(t, file, "Review Summary", "D2", "10")
+		assertCell(t, file, "Review Summary", "E2", "")
+		assertCell(t, file, "Review Summary", "F2", "")
+		assertCell(t, file, "Review Summary", "G2", "")
+	})
+
+	t.Run("preserves measured zero recommendation counts", func(t *testing.T) {
+		outputPath := filepath.Join(t.TempDir(), "zero-recommendations.xlsx")
+
+		zeroRate := 0.0
+		zeroCount := 0
+
+		data := newTestProductExportData("HB9386")
+		data.ReviewSummary.RecommendedRate = &zeroRate
+		data.ReviewSummary.RecommendedCount = &zeroCount
+		data.ReviewSummary.NotRecommendedCount = &zeroCount
+
+		err := NewExcelExporter().Export(
+			context.Background(),
+			[]application.ProductExportData{data},
+			outputPath,
+		)
+		if err != nil {
+			t.Fatalf("Export() error = %v", err)
+		}
+
+		file := openTestWorkbook(t, outputPath)
+		defer file.Close()
+
+		assertCell(t, file, "Review Summary", "E2", "0")
+		assertCell(t, file, "Review Summary", "F2", "0")
+		assertCell(t, file, "Review Summary", "G2", "0")
 	})
 
 	t.Run("preserves size variants from stock and size guide", func(t *testing.T) {
@@ -411,6 +469,8 @@ func newTestProductExportData(productNumber string) application.ProductExportDat
 	}
 
 	recommendedRate := 0.92
+	recommendedCount := 9
+	notRecommendedCount := 1
 
 	return application.ProductExportData{
 		Product: productdomain.Product{
@@ -499,8 +559,8 @@ func newTestProductExportData(productNumber string) application.ProductExportDat
 			OverallRating:       overallRating,
 			ReviewCount:         10,
 			RecommendedRate:     &recommendedRate,
-			RecommendedCount:    9,
-			NotRecommendedCount: 1,
+			RecommendedCount:    &recommendedCount,
+			NotRecommendedCount: &notRecommendedCount,
 			Dimensions: []reviewdomain.RatingDimension{
 				{
 					ID:   "fit",
