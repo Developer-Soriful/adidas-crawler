@@ -127,7 +127,7 @@ func (p *FixtureProvider) Discover(
 			)
 		}
 
-		page, err := discoveryadidas.ParseListingPage(
+		page, err := discoveryadidas.ParseFixtureListingPage(
 			bytes.NewReader(data),
 			"https://www.adidas.jp",
 		)

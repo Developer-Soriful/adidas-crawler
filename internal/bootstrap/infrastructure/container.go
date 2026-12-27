@@ -21,7 +21,10 @@ type Container struct {
 	CrawlProducts *bootstrapapp.CrawlProductsUseCase
 }
 
-func NewContainer(maxReviewPages int) (*Container, error) {
+func NewContainer(
+	maxReviewPages int,
+	listingURLs ...string,
+) (*Container, error) {
 	httpClient := httpclient.NewClient(httpclient.DefaultConfig())
 
 	// Product discovery
@@ -30,7 +33,10 @@ func NewContainer(maxReviewPages int) (*Container, error) {
 		return nil, fmt.Errorf("create listing client: %w", err)
 	}
 
-	discoveryProvider, err := discoveryadidas.NewProductDiscoveryProvider(listingClient)
+	discoveryProvider, err := discoveryadidas.NewProductDiscoveryProvider(
+		listingClient,
+		listingURLs...,
+	)
 	if err != nil {
 		return nil, fmt.Errorf("create product discovery provider: %w", err)
 	}

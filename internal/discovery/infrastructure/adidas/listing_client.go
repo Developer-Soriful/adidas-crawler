@@ -95,7 +95,7 @@ func (c *ListingClient) fetchValidatedListingPage(
 
 	page, err := ParseListingPage(
 		strings.NewReader(string(body)),
-		defaultBaseURL,
+		pageURL,
 	)
 	if err != nil {
 		return nil, fmt.Errorf("parse listing page: %w", err)
@@ -111,7 +111,7 @@ func validateListingURL(rawURL string) (string, error) {
 	}
 
 	if parsed.Scheme != "https" ||
-		parsed.Host != "www.adidas.jp" ||
+		!isApprovedAdidasHost(parsed.Host) ||
 		parsed.User != nil ||
 		parsed.Fragment != "" {
 		return "", errors.New("listing URL must belong to Adidas Japan")

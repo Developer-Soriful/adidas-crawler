@@ -21,7 +21,7 @@ func NewFixtureContainer(
 		return nil, fmt.Errorf("create fixture provider: %w", err)
 	}
 
-	discoveryUseCase := discoveryapp.NewDiscoverProductsUseCase(provider)
+	discoveryUseCase := discoveryapp.NewFixtureDiscoverProductsUseCase(provider)
 
 	productUseCase, err := productapp.NewFetchProductMetadataUseCase(provider)
 	if err != nil {

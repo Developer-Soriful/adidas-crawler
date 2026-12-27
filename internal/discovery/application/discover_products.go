@@ -4,8 +4,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"net/url"
-	"strings"
 
 	"github.com/Developer-Soriful/adidas-crawler/internal/discovery/domain"
 )
@@ -18,15 +16,32 @@ type CandidateProvider interface {
 }
 
 // DiscoverProductsUseCase orchestrates product discovery.
+type productURLNormalizer func(string) (string, error)
+
 type DiscoverProductsUseCase struct {
-	provider CandidateProvider
+	provider            CandidateProvider
+	normalizeProductURL productURLNormalizer
 }
 
 func NewDiscoverProductsUseCase(
 	provider CandidateProvider,
 ) *DiscoverProductsUseCase {
+	return newDiscoverProductsUseCase(provider, domain.NormalizeProductURL)
+}
+
+func NewFixtureDiscoverProductsUseCase(
+	provider CandidateProvider,
+) *DiscoverProductsUseCase {
+	return newDiscoverProductsUseCase(provider, domain.NormalizeFixtureProductURL)
+}
+
+func newDiscoverProductsUseCase(
+	provider CandidateProvider,
+	normalizer productURLNormalizer,
+) *DiscoverProductsUseCase {
 	return &DiscoverProductsUseCase{
-		provider: provider,
+		provider:            provider,
+		normalizeProductURL: normalizer,
 	}
 }
 
@@ -56,27 +71,22 @@ func (uc *DiscoverProductsUseCase) Execute(
 			return nil, err
 		}
 
-		productURL := strings.TrimSpace(candidate.ProductURL)
+		productURL := candidate.ProductURL
 		if productURL == "" {
 			continue
 		}
 
-		parsedURL, err := url.ParseRequestURI(productURL)
-		if err != nil ||
-			parsedURL.Scheme != "https" ||
-			parsedURL.Host != "www.adidas.jp" ||
-			parsedURL.User != nil {
+		normalizedProductURL, err := uc.normalizeProductURL(productURL)
+		if err != nil {
 			continue
 		}
 
-		normalizedURL := strings.TrimRight(productURL, "/")
-
-		if _, exists := seen[normalizedURL]; exists {
+		if _, exists := seen[normalizedProductURL]; exists {
 			continue
 		}
 
-		candidate.ProductURL = normalizedURL
-		seen[normalizedURL] = struct{}{}
+		candidate.ProductURL = normalizedProductURL
+		seen[normalizedProductURL] = struct{}{}
 		unique = append(unique, candidate)
 
 		if len(unique) == limit {

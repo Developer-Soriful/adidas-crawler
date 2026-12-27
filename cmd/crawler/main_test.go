@@ -2,11 +2,13 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"strings"
 	"testing"
 
 	bootstrapapp "github.com/Developer-Soriful/adidas-crawler/internal/bootstrap/application"
+	bootstrapinfra "github.com/Developer-Soriful/adidas-crawler/internal/bootstrap/infrastructure"
 )
 
 func TestPrintFailuresFixtureSummary(t *testing.T) {
@@ -75,5 +77,72 @@ func TestPrintFailuresWithNoFailures(t *testing.T) {
 
 	if output.Len() != 0 {
 		t.Fatalf("expected empty output, got %q", output.String())
+	}
+}
+
+func TestRunPropagatesListingURLToLiveContainer(t *testing.T) {
+	tests := []struct {
+		name string
+		args []string
+		want string
+	}{
+		{
+			name: "default listing URL",
+			args: []string{"-mode", "live"},
+			want: "https://shop.adidas.jp/men/",
+		},
+		{
+			name: "configured listing URL",
+			args: []string{
+				"-mode", "live",
+				"-listing-url", "https://www.adidas.jp/men/",
+			},
+			want: "https://www.adidas.jp/men/",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			original := newLiveContainer
+			t.Cleanup(func() {
+				newLiveContainer = original
+			})
+
+			var gotURL string
+			gotMaxReviewPages := 0
+
+			newLiveContainer = func(
+				maxReviewPages int,
+				listingURLs ...string,
+			) (*bootstrapinfra.Container, error) {
+				gotMaxReviewPages = maxReviewPages
+
+				if len(listingURLs) == 1 {
+					gotURL = listingURLs[0]
+				}
+
+				return nil, errors.New("stop before execution")
+			}
+
+			var stdout, stderr bytes.Buffer
+
+			err := run(
+				context.Background(),
+				tt.args,
+				&stdout,
+				&stderr,
+			)
+			if err == nil {
+				t.Fatal("expected stubbed container creation error")
+			}
+
+			if gotURL != tt.want {
+				t.Fatalf("listing URL = %q, want %q", gotURL, tt.want)
+			}
+
+			if gotMaxReviewPages != 1 {
+				t.Fatalf("max review pages = %d, want 1", gotMaxReviewPages)
+			}
+		})
 	}
 }

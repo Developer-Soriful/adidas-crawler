@@ -11,7 +11,14 @@ import (
 	"github.com/Developer-Soriful/adidas-crawler/internal/discovery/domain"
 )
 
-const defaultMenListingURL = "https://www.adidas.jp/メンズ-スニーカー"
+const (
+	DefaultListingURL    = "https://shop.adidas.jp/men/"
+	defaultMenListingURL = DefaultListingURL
+)
+
+func isApprovedAdidasHost(host string) bool {
+	return domain.IsApprovedAdidasHost(host)
+}
 
 type listingPageFetcher interface {
 	FetchListingPage(ctx context.Context, pageURL string) (*ListingPage, error)
@@ -24,12 +31,26 @@ type ProductDiscoveryProvider struct {
 
 func NewProductDiscoveryProvider(
 	fetcher listingPageFetcher,
+	listingURLs ...string,
 ) (*ProductDiscoveryProvider, error) {
 	if fetcher == nil {
 		return nil, errors.New("listing page fetcher is required")
 	}
 
-	startURL, err := validateListingURL(defaultMenListingURL)
+	if len(listingURLs) > 1 {
+		return nil, errors.New("at most one listing URL is allowed")
+	}
+
+	listingURL := defaultMenListingURL
+
+	if len(listingURLs) == 1 {
+		listingURL = strings.TrimSpace(listingURLs[0])
+		if listingURL == "" {
+			return nil, errors.New("listing URL is required")
+		}
+	}
+
+	startURL, err := validateListingURL(listingURL)
 	if err != nil {
 		return nil, fmt.Errorf("validate initial listing URL: %w", err)
 	}
@@ -90,7 +111,7 @@ func (p *ProductDiscoveryProvider) Discover(
 				return nil, err
 			}
 
-			productURL := strings.TrimSpace(product.ProductURL)
+			productURL := product.ProductURL
 			if productURL == "" || product.ProductNumber == "" {
 				continue
 			}
@@ -128,7 +149,23 @@ func (p *ProductDiscoveryProvider) Discover(
 			break
 		}
 
-		currentURL = strings.TrimSpace(page.NextPageURL)
+		nextURL := strings.TrimSpace(page.NextPageURL)
+		if nextURL == "" {
+			currentURL = ""
+			continue
+		}
+
+		baseURL, err := url.Parse(normalizedURL)
+		if err != nil {
+			return nil, fmt.Errorf("invalid pagination base URL: %w", err)
+		}
+
+		referenceURL, err := url.Parse(nextURL)
+		if err != nil {
+			return nil, fmt.Errorf("invalid pagination URL: %w", err)
+		}
+
+		currentURL = baseURL.ResolveReference(referenceURL).String()
 	}
 
 	return candidates, nil
@@ -139,37 +176,5 @@ func normalizeListingPageURL(rawURL string) (string, error) {
 }
 
 func validateProductURL(rawURL string) (string, error) {
-	parsed, err := url.Parse(strings.TrimSpace(rawURL))
-	if err != nil {
-		return "", errors.New("invalid product URL")
-	}
-
-	if parsed.Scheme != "https" ||
-		parsed.Host != "www.adidas.jp" ||
-		parsed.User != nil ||
-		parsed.RawQuery != "" ||
-		parsed.Fragment != "" {
-		return "", errors.New("product URL must belong to Adidas Japan")
-	}
-
-	segments := strings.Split(strings.Trim(parsed.Path, "/"), "/")
-
-	if len(segments) == 2 && segments[0] == "products" {
-		if segments[1] == "" {
-			return "", errors.New("invalid Adidas product path")
-		}
-		return parsed.String(), nil
-	}
-
-	if len(segments) == 2 {
-		productNumber := strings.TrimSuffix(segments[1], ".html")
-
-		if productNumber == "" || productNumber == segments[1] {
-			return "", errors.New("invalid Adidas product path")
-		}
-
-		return parsed.String(), nil
-	}
-
-	return "", errors.New("invalid Adidas product path")
+	return domain.NormalizeProductURL(rawURL)
 }

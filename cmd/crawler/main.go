@@ -17,6 +17,8 @@ import (
 	bootstrapinfra "github.com/Developer-Soriful/adidas-crawler/internal/bootstrap/infrastructure"
 )
 
+var newLiveContainer = bootstrapinfra.NewContainer
+
 func main() {
 	ctx, stop := signal.NotifyContext(
 		context.Background(),
@@ -44,6 +46,12 @@ func run(
 		"mode",
 		"live",
 		"Execution mode: live or fixture",
+	)
+
+	listingURL := flags.String(
+		"listing-url",
+		"https://shop.adidas.jp/men/",
+		"Listing page URL to start product discovery (live mode only)",
 	)
 
 	limit := flags.Int(
@@ -113,7 +121,7 @@ func run(
 
 	switch selectedMode {
 	case "live":
-		container, err = bootstrapinfra.NewContainer(*maxReviewPages)
+		container, err = newLiveContainer(*maxReviewPages, *listingURL)
 
 	case "fixture":
 		container, err = bootstrapinfra.NewFixtureContainer(
@@ -138,6 +146,10 @@ func run(
 		"Review page limit per product: %d\n",
 		*maxReviewPages,
 	)
+
+	if selectedMode == "live" {
+		fmt.Fprintf(stdout, "Listing URL: %s\n", *listingURL)
+	}
 
 	if selectedMode == "fixture" {
 		fmt.Fprintf(stdout, "Fixture directory: %s\n", *fixtureDir)

@@ -7,9 +7,9 @@ import (
 	"io"
 	"math"
 	"net/url"
-	"path"
 	"strings"
 
+	"github.com/Developer-Soriful/adidas-crawler/internal/discovery/domain"
 	"golang.org/x/net/html"
 )
 
@@ -67,7 +67,21 @@ type jsonLDRating struct {
 	ReviewCount *int     `json:"reviewCount"`
 }
 
+type productURLNormalizer func(string) (string, error)
+
 func ParseListingPage(reader io.Reader, baseURL string) (*ListingPage, error) {
+	return parseListingPage(reader, baseURL, domain.NormalizeProductURL)
+}
+
+func ParseFixtureListingPage(reader io.Reader, baseURL string) (*ListingPage, error) {
+	return parseListingPage(reader, baseURL, domain.NormalizeFixtureProductURL)
+}
+
+func parseListingPage(
+	reader io.Reader,
+	baseURL string,
+	normalizeProductURL productURLNormalizer,
+) (*ListingPage, error) {
 	if reader == nil {
 		return nil, errors.New("HTML reader is required")
 	}
@@ -116,7 +130,12 @@ func ParseListingPage(reader io.Reader, baseURL string) (*ListingPage, error) {
 	walk(document)
 
 	for _, script := range scripts {
-		if err := parseJSONLD(script, base, page); err != nil {
+		if err := parseJSONLDWithNormalizer(
+			script,
+			base,
+			page,
+			normalizeProductURL,
+		); err != nil {
 			return nil, err
 		}
 	}
@@ -132,6 +151,20 @@ func parseJSONLD(
 	source string,
 	base *url.URL,
 	page *ListingPage,
+) error {
+	return parseJSONLDWithNormalizer(
+		source,
+		base,
+		page,
+		domain.NormalizeProductURL,
+	)
+}
+
+func parseJSONLDWithNormalizer(
+	source string,
+	base *url.URL,
+	page *ListingPage,
+	normalizeProductURL productURLNormalizer,
 ) error {
 	var document jsonLDGraph
 
@@ -161,7 +194,11 @@ func parseJSONLD(
 				continue
 			}
 
-			product, err := parseProduct(listItem.Item, base)
+			product, err := parseProductWithNormalizer(
+				listItem.Item,
+				base,
+				normalizeProductURL,
+			)
 			if err != nil {
 				continue
 			}
@@ -177,6 +214,18 @@ func parseProduct(
 	raw json.RawMessage,
 	base *url.URL,
 ) (ListingProduct, error) {
+	return parseProductWithNormalizer(
+		raw,
+		base,
+		domain.NormalizeProductURL,
+	)
+}
+
+func parseProductWithNormalizer(
+	raw json.RawMessage,
+	base *url.URL,
+	normalizeProductURL productURLNormalizer,
+) (ListingProduct, error) {
 	var product jsonLDProduct
 
 	if err := json.Unmarshal(raw, &product); err != nil {
@@ -187,23 +236,29 @@ func parseProduct(
 		return ListingProduct{}, errors.New("item is not a Product")
 	}
 
-	productURL := resolveURL(base, product.URL)
-
-	parsedURL, err := url.Parse(productURL)
-	if err != nil ||
-		parsedURL.Scheme != "https" ||
-		!strings.EqualFold(parsedURL.Host, "www.adidas.jp") ||
-		parsedURL.User != nil {
+	if strings.TrimSpace(product.URL) != product.URL {
 		return ListingProduct{}, errors.New("invalid Adidas Japan product URL")
 	}
 
-	productNumber := strings.TrimSuffix(
-		path.Base(parsedURL.Path),
-		".html",
-	)
+	resolvedURL := resolveURL(base, product.URL)
 
-	if productNumber == "" ||
-		productNumber == path.Base(parsedURL.Path) {
+	productURL, err := normalizeProductURL(resolvedURL)
+	if err != nil {
+		return ListingProduct{}, errors.New("invalid Adidas Japan product URL")
+	}
+
+	parsedURL, err := url.Parse(productURL)
+	if err != nil {
+		return ListingProduct{}, errors.New("invalid Adidas Japan product URL")
+	}
+
+	segments := strings.Split(strings.Trim(parsedURL.Path, "/"), "/")
+	if len(segments) != 2 {
+		return ListingProduct{}, errors.New("product number not found in URL")
+	}
+
+	productNumber := strings.TrimSuffix(segments[1], ".html")
+	if productNumber == "" {
 		return ListingProduct{}, errors.New("product number not found in URL")
 	}
 

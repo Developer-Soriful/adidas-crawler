@@ -1,6 +1,7 @@
 package adidas
 
 import (
+	"fmt"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -81,6 +82,54 @@ func TestParseListingPageFixture(t *testing.T) {
 	}
 }
 
+func TestParseListingPageResolvesRelativeURLsAgainstActualPageURL(t *testing.T) {
+	source := `<html><head><script type="application/ld+json">
+	{"@graph":[{"@type":"ItemList","name":"Men","itemListElement":[{"item":{"@type":"Product","name":"Stan Smith","url":"/stan-smith/JQ5838.html"}}]}]}
+	</script></head><body>
+	<a data-testid="pagination-next-button" href="?start=48">Next</a>
+	</body></html>`
+
+	page, err := ParseListingPage(
+		strings.NewReader(source),
+		"https://shop.adidas.jp/men/",
+	)
+	if err != nil {
+		t.Fatalf("ParseListingPage() error = %v", err)
+	}
+
+	if len(page.Products) != 1 {
+		t.Fatalf("expected 1 product, got %d", len(page.Products))
+	}
+
+	if got := page.Products[0].ProductURL; got != "https://www.adidas.jp/stan-smith/JQ5838.html" {
+		t.Errorf("ProductURL = %q, want normalized www URL", got)
+	}
+
+	if got, want := page.NextPageURL, "https://shop.adidas.jp/men/?start=48"; got != want {
+		t.Errorf("NextPageURL = %q, want %q", got, want)
+	}
+}
+
+func TestParseProductNormalizesShopHost(t *testing.T) {
+	source := `{
+		"@type": "Product",
+		"name": "Shop Product",
+		"url": "https://shop.adidas.jp/stan-smith/JQ5838.html"
+	}`
+
+	product, err := parseProduct(
+		[]byte(source),
+		mustParseURL(t, "https://shop.adidas.jp/men/"),
+	)
+	if err != nil {
+		t.Fatalf("parseProduct() error = %v", err)
+	}
+
+	if got, want := product.ProductURL, "https://www.adidas.jp/stan-smith/JQ5838.html"; got != want {
+		t.Errorf("ProductURL = %q, want %q", got, want)
+	}
+}
+
 func TestParseListingPageMalformedJSONLD(t *testing.T) {
 	source := `
 	<html>
@@ -146,6 +195,36 @@ func TestParseProductWithMissingOptionalFields(t *testing.T) {
 
 	if product.ReviewCount != nil {
 		t.Errorf("expected missing review count, got %v", product.ReviewCount)
+	}
+}
+
+func TestParseProductRejectsSurroundingWhitespace(t *testing.T) {
+	tests := []struct {
+		name string
+		url  string
+	}{
+		{name: "leading whitespace", url: " https://www.adidas.jp/stan-smith/JQ5838.html"},
+		{name: "trailing whitespace", url: "https://www.adidas.jp/stan-smith/JQ5838.html "},
+		{name: "leading whitespace relative URL", url: " /stan-smith/JQ5838.html"},
+		{name: "trailing whitespace relative URL", url: "/stan-smith/JQ5838.html "},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			source := fmt.Sprintf(`{
+				"@type": "Product",
+				"name": "Whitespace Product",
+				"url": %q
+			}`, tt.url)
+
+			_, err := parseProduct(
+				[]byte(source),
+				mustParseURL(t, "https://shop.adidas.jp/men/"),
+			)
+			if err == nil {
+				t.Fatal("expected surrounding whitespace to be rejected")
+			}
+		})
 	}
 }
 

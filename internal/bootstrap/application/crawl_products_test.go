@@ -381,8 +381,8 @@ func TestCrawlProductsExportsListingFallbackWhenDetailFails(t *testing.T) {
 	if exported.Product.Name != candidate.Name {
 		t.Errorf("Name = %q, want %q", exported.Product.Name, candidate.Name)
 	}
-	if exported.Product.URL != "https://www.adidas.jp/products/HB9386" {
-		t.Errorf("URL = %q, want %q", exported.Product.URL, "https://www.adidas.jp/products/HB9386")
+	if exported.Product.URL != "https://www.adidas.jp/products/HB9386/" {
+		t.Errorf("URL = %q, want %q", exported.Product.URL, "https://www.adidas.jp/products/HB9386/")
 	}
 
 	if len(exported.Product.Categories) != 1 ||
