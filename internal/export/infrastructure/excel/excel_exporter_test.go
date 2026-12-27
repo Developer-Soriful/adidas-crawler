@@ -249,7 +249,35 @@ func TestExcelExporter_Export(t *testing.T) {
 			t.Fatal("expected error for empty data")
 		}
 	})
+	t.Run("exports blank measurement cells when measurements are unavailable", func(t *testing.T) {
+		outputPath := filepath.Join(t.TempDir(), "blank-measurements.xlsx")
 
+		data := newTestProductExportData("HB9386")
+		data.Stock.Variants = []sizedomain.SizeVariant{
+			{
+				SKU:   "SKU-1",
+				Label: "M",
+			},
+		}
+
+		err := NewExcelExporter().Export(
+			context.Background(),
+			[]application.ProductExportData{data},
+			outputPath,
+		)
+		if err != nil {
+			t.Fatalf("Export() error = %v", err)
+		}
+
+		file := openTestWorkbook(t, outputPath)
+		defer file.Close()
+
+		assertCell(t, file, "Sizes", "D2", "SKU-1")
+		assertCell(t, file, "Sizes", "E2", "M")
+		assertCell(t, file, "Sizes", "I2", "")
+		assertCell(t, file, "Sizes", "J2", "")
+		assertCell(t, file, "Sizes", "K2", "")
+	})
 	t.Run("rejects empty output path", func(t *testing.T) {
 		err := NewExcelExporter().Export(
 			context.Background(),

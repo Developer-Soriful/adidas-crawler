@@ -217,7 +217,19 @@ func writeSizes(
 		}
 
 		if len(measurements) == 0 {
-			return writeRow(sizedomain.Measurement{})
+			return wb.appendRow("Sizes", []interface{}{
+				product.ProductNumber,
+				product.URL,
+				sizeGuide.SenseOfSize,
+				variant.SKU,
+				variant.Label,
+				variant.Available,
+				variant.StockStatus,
+				variant.Quantity,
+				"",
+				"",
+				"",
+			})
 		}
 
 		for _, measurement := range measurements {
